@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech AI – Framtidens AI-plattform</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 5%; background: rgba(15, 23, 42, 0.9);
+      border-bottom: 1px solid #334155; position: sticky; top: 0;
+    }
+    .logo { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+    nav { display: flex; gap: 1.5rem; align-items: center; }
+    nav a { color: var(--text); text-decoration: none; font-size: 0.95rem; }
+    .btn {
+      background: var(--primary); color: white; border: none;
+      padding: 0.6rem 1.2rem; border-radius: 6px; cursor: pointer; font-weight: 600;
+    }
+    .btn:hover { background: var(--primary-hover); }
+
+    .hero { text-align: center; padding: 4rem 5% 2rem; max-width: 800px; margin: 0 auto; }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin-bottom: 1rem; line-height: 1.2; }
+    .hero p { color: var(--muted); font-size: 1.1rem; margin-bottom: 2rem; }
+
+    .chat-container {
+      max-width: 700px; margin: 1rem auto 4rem; background: var(--surface);
+      border-radius: 12px; border: 1px solid #334155; overflow: hidden;
+    }
+    .chat-header { padding: 1rem; background: #0f172a; font-weight: 600; border-bottom: 1px solid #334155; }
+    .chat-box { height: 300px; padding: 1rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.8rem; }
+    .msg { padding: 0.7rem 1rem; border-radius: 8px; max-width: 80%; font-size: 0.95rem; overflow-wrap: anywhere; }
+    .msg.ai { background: #334155; align-self: flex-start; }
+    .msg.user { background: var(--primary); align-self: flex-end; }
+    .chat-input { display: flex; border-top: 1px solid #334155; }
+    .chat-input input {
+      flex: 1; min-width: 0; padding: 1rem; background: transparent; border: none;
+      color: white; font-size: 1rem; outline: none;
+    }
+    .chat-input button { border-radius: 0; padding: 0 1.5rem; }
+
+    .pricing { padding: 3rem 5%; max-width: 1000px; margin: 0 auto; text-align: center; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem; margin-top: 2rem;
+    }
+    .card {
+      background: var(--surface); padding: 2rem; border-radius: 12px;
+      border: 1px solid #334155; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .price { font-size: 2rem; font-weight: 700; margin: 1rem 0; }
+    .card ul { list-style: none; color: var(--muted); margin-bottom: 1.5rem; text-align: left; }
+    .card li { margin-bottom: 0.5rem; }
+
+    @media (max-width: 600px) {
+      header { gap: 1rem; flex-wrap: wrap; }
+      nav { gap: 0.8rem; }
+      nav a { display: none; }
+      .chat-container { margin-left: 4%; margin-right: 4%; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Tech AI</div>
+    <nav>
+      <a href="#chat">AI Chat</a>
+      <a href="#priser">Priser</a>
+      <button class="btn" onclick="alert('Inloggning läggs till i ett senare steg!')">Logga in</button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Bygg snabbare med Tech AI</h1>
+    <p>Din intelligenta assistent för kod, analys och produktivitet. Testa chatten direkt nedan eller uppgradera till Pro.</p>
+  </section>
+
+  <section id="chat" class="chat-container">
+    <div class="chat-header">Tech AI Chat (Demo)</div>
+    <div class="chat-box" id="chatBox" aria-live="polite">
+      <div class="msg ai">Hej! Jag är Tech AI. Vad vill du ha hjälp med idag?</div>
+    </div>
+    <form class="chat-input" id="chatForm">
+      <input type="text" id="userInput" placeholder="Skriv ett meddelande..." autocomplete="off" required>
+      <button type="submit" class="btn">Skicka</button>
+    </form>
+  </section>
+
+  <section id="priser" class="pricing">
+    <h2>Välj ditt paket</h2>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <h3>Gratis</h3>
+          <div class="price">0 kr/mån</div>
+          <ul>
+            <li>✓ 10 AI-frågor per dag</li>
+            <li>✓ Standardmodell</li>
+          </ul>
+        </div>
+        <button class="btn" onclick="alert('Kontoskapande läggs till i ett senare steg!')">Kom igång</button>
+      </div>
+      <div class="card" style="border-color: var(--primary);">
+        <div>
+          <h3>Tech AI Pro</h3>
+          <div class="price">199 kr/mån</div>
+          <ul>
+            <li>✓ Obegränsad AI-chatt</li>
+            <li>✓ Snabbare AI-modell</li>
+            <li>✓ Sparad chatthistorik</li>
+          </ul>
+        </div>
+        <button class="btn" onclick="alert('Betalning är inte aktiverad ännu. Inga köp genomförs.')">Köp Pro</button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const chatForm = document.getElementById('chatForm');
+    const chatBox = document.getElementById('chatBox');
+    const userInput = document.getElementById('userInput');
+
+    function addMessage(text, sender) {
+      const div = document.createElement('div');
+      div.className = `msg ${sender}`;
+      div.textContent = text;
+      chatBox.appendChild(div);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    chatForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = userInput.value.trim();
+      if (!text) return;
+
+      addMessage(text, 'user');
+      userInput.value = '';
+
+      // Demoversion: detta är inte en riktig AI-anslutning ännu.
+      setTimeout(() => {
+        addMessage(
+          `Du skrev: "${text}". När vi kopplar på en AI-modell via en säker backend kan Tech AI ge riktiga AI-svar här.`,
+          'ai'
+        );
+      }, 600);
+    });
+  </script>
+
+</body>
+</html>
